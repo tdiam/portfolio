@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps(['limit'])
+const props = defineProps<{ limit?: number }>()
 
 const aboutTabs = {
   experience: {
@@ -39,16 +39,16 @@ function setAboutTab(tab: string) {
     </ul>
     <div class="mt-4 md:mt-8">
       <div v-show="aboutTab === 'experience'">
-        <AboutExperience :limit="limit" />
+        <AboutExperience :limit="props.limit" />
       </div>
       <div v-show="aboutTab === 'education'">
-        <AboutEducation :limit="limit" />
+        <AboutEducation :limit="props.limit" />
       </div>
       <div v-show="aboutTab === 'awards'">
-        <AboutAwards :limit="limit" />
+        <AboutAwards :limit="props.limit" />
       </div>
       <NuxtLink
-        v-if="limit > 0"
+        v-if="props.limit > 0"
         to="/about"
         :class="`
           block ml-10 text-lg font-semibold text-slate-700 hover:text-black

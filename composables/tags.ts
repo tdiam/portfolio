@@ -1,6 +1,6 @@
 export const useTagsWithCount = async (): Promise<{[tag: string]: number}> => {
   const { data: projectTags } = await useAsyncData('project-tags', () => {
-    return queryContent('projects').only('tags').find()
+    return queryCollection('content').where('path', 'LIKE', '/projects/%').all()
   })
 
   if (!projectTags.value) {
@@ -9,7 +9,7 @@ export const useTagsWithCount = async (): Promise<{[tag: string]: number}> => {
 
   const tags: {[tag: string]: number} = {}
   for (const p of projectTags.value || []) {
-    for (const t of p.tags) {
+    for (const t of p.meta?.tags || []) {
       if (!tags.hasOwnProperty(t)) {
         tags[t] = 0
       }

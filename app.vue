@@ -59,3 +59,11 @@ const isProjectPage = computed(() => {
     <LayoutFooter />
   </div>
 </template>
+
+<style>
+.iconify {
+  display: inline-block;
+  vertical-align: middle;
+}
+</style>
+

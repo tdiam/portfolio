@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { data: skills } = await useAsyncData('skills', async () => {
-  return queryContent('/tags/').find()
+  return queryCollection('content').where('path', 'LIKE', '/tags/%').all()
 })
 
 const tagCounts = await useTagsWithCount()
@@ -13,9 +13,9 @@ const skillsByCategory = computed(() => {
   }
 
   for (const tag of unref(skills) || []) {
-    if (res.hasOwnProperty(tag.skill)) {
-      tag.name = tag._path?.split('/').pop()
-      res[tag.skill].push(tag)
+    if (res.hasOwnProperty(tag.meta?.skill)) {
+      tag.name = tag.path?.split('/').pop()
+      res[tag.meta.skill].push(tag)
     }
   }
 

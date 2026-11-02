@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { FetchError } from 'ofetch'
-import type { ParsedContent } from '@nuxt/content/dist/runtime/types'
 import type { Instance } from 'tippy.js'
 import { computed, nextTick } from 'vue'
 
@@ -8,12 +7,12 @@ const props = defineProps(['tag', 'data', 'type', 'count'])
 
 const normalizedTag = computed(() => props.tag.toLowerCase().replace(/\s/g, '-'))
 
-const tagData = ref<ParsedContent | string |null>(props.data ?? null)
+const tagData = ref<any>(props.data ?? null)
 async function onTrigger(instance: Instance) {
   instance.disable()
   if (tagData.value === null) {
     try {
-      const data = await queryContent(`/tags/${normalizedTag.value}`).findOne()
+      const data = await queryCollection('content').path(`/tags/${normalizedTag.value}`).first()
       tagData.value = data
     } catch (err) {
       if (err instanceof FetchError && err.statusCode === 404) {

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import type { QueryBuilderParams } from '@nuxt/content/dist/runtime/types'
-
-const projectsQuery: QueryBuilderParams = {
-  path: '/projects',
-  limit: 3,
-}
+const { data: projects } = await useAsyncData('home-projects', () =>
+  queryCollection('content')
+    .where('path', 'LIKE', '/projects/%')
+    .order('stem', 'ASC')
+    .limit(3)
+    .all(),
+)
 </script>
 
 <template>
@@ -53,23 +54,19 @@ const projectsQuery: QueryBuilderParams = {
         <AvatarImg sizes="sm:280px md:560px" class="drop-shadow-[0_24px_32px_hsla(244,100%,13%,.3)]" />
       </div>
     </div>
-    <ContentList :query="projectsQuery" v-slot="{ list }">
-      <div class="grid md:grid-cols-3 gap-4 mt-20 items-start justify-between">
-        <ProjectItem
-          v-for="project in list"
-          :key="project._path"
-          :project="project" />
-      </div>
-      <div class="flex justify-center md:justify-end mt-4">
-        <NuxtLink
-          to="/projects"
-          :class="`
-            py-2 text-lg font-semibold text-slate-700 hover:text-black
-          `">
-          VIEW ALL PROJECTS <span aria-hidden="true">&raquo;</span>
-        </NuxtLink>
-      </div>
-    </ContentList>
+    <div class="grid md:grid-cols-3 gap-4 mt-20 items-start justify-between">
+      <ProjectItem
+        v-for="project in projects"
+        :key="project.path"
+        :project="project" />
+    </div>
+    <div class="flex justify-center md:justify-end mt-4">
+      <NuxtLink
+        to="/projects"
+        :class="`py-2 text-lg font-semibold text-slate-700 hover:text-black`">
+        VIEW ALL PROJECTS <span aria-hidden="true">&raquo;</span>
+      </NuxtLink>
+    </div>
     <h3 class="mt-24 mb-6 text-2xl tracking-wider font-bold text-slate-800">
       About me
     </h3>

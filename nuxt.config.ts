@@ -8,33 +8,46 @@ const pageCacheOpts = {
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
-    '@nuxt/content',
-    '@nuxt/image',
-    '@nuxtjs/google-fonts',
-    '@nuxtjs/tailwindcss',
-    'nuxt-icon',
+    "@nuxt/content",
+    "@nuxt/image",
+    "@nuxtjs/google-fonts",
+    "@nuxtjs/tailwindcss",
+    "@nuxt/icon",
   ],
   content: {
     // https://content.nuxtjs.org/api/configuration
   },
-  image: {
-
-  },
+  image: {},
   vite: {
-    plugins: [
-      svgLoader(),
-    ],
+    plugins: [svgLoader()],
+    build: {
+      rolldownOptions: {
+        checks: { bundlerTimings: false },
+      },
+    },
+  },
+  postcss: {
+    plugins: {
+      'tailwindcss/nesting': false,
+      'postcss-nesting': {},
+    },
   },
   routeRules: {
-    '/': pageCacheOpts,
-    '/about': pageCacheOpts,
-    '/projects/**': pageCacheOpts,
-    '/contact': pageCacheOpts,
-    '/cluster-go-core': { redirect: '/projects/cluster-go-core' },
+    "/": pageCacheOpts,
+    "/about": pageCacheOpts,
+    "/projects/**": pageCacheOpts,
+    "/contact": pageCacheOpts,
+    "/cluster-go-core": { redirect: "/projects/cluster-go-core" },
   },
   nitro: {
     // Dokploy build containers can OOM during Nitro minification
     minify: false,
+    rollupConfig: {
+      onwarn(warning, defaultHandler) {
+        if (warning.code === 'INVALID_ANNOTATION') return
+        defaultHandler(warning)
+      },
+    },
   },
   googleFonts: {
     download: false,
@@ -45,4 +58,5 @@ export default defineNuxtConfig({
       },
     },
   },
-})
+  compatibilityDate: "2026-11-02",
+});
