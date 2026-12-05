@@ -50,7 +50,7 @@ const skillsByCategory = computed(() => {
       </h4>
       <ul class="mt-2 flex flex-col">
         <li class="mb-2">
-          English (Proficient), Greek (Native)
+          English (Fluent), Greek (Native)
         </li>
       </ul>
     </div>
