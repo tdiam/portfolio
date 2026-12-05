@@ -1,5 +1,4 @@
 ---
-skill: Coding
 level: Familiar
 ---
 

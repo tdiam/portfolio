@@ -1,5 +1,4 @@
 ---
-skill: Libraries & Frameworks
 level: Advanced
 ---
 

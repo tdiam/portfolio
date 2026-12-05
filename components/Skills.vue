@@ -3,12 +3,11 @@ const { data: skills } = await useAsyncData('skills', async () => {
   return queryCollection('content').where('path', 'LIKE', '/tags/%').all()
 })
 
-const tagCounts = await useTagsWithCount()
-
 const skillsByCategory = computed(() => {
   const res: {[category: string]: any[]} = {
     'Coding': [],
     'Libraries & Frameworks': [],
+    'Agents': [],
     'Environments': [],
   }
 
@@ -20,7 +19,7 @@ const skillsByCategory = computed(() => {
   }
 
   for (const category of Object.keys(res)) {
-    res[category].sort((a, b) => tagCounts[b.name] - tagCounts[a.name])
+    res[category].sort((a, b) => a.stem.localeCompare(b.stem))
   }
 
   return res
