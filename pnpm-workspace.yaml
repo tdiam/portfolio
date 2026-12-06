@@ -11,3 +11,17 @@ overrides:
   follow-redirects@<1.15.4: '>=1.15.4'
   undici@<=5.28.2: '>=5.28.3'
   follow-redirects@<=1.15.5: '>=1.15.6'
+  '@nuxt/nitro-server@>=4.2.0 <4.6.4': ^4.6.4
+  '@nuxt/schema@>=3.5.0 <4.6.4': ^4.6.4
+  '@nuxt/vite-server@>=4.6.0 <4.6.4': ^4.6.4
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  glob@<=14.0.5: ^14.0.6
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  node-forge@<=1.4.3: ^1.4.4
+  nuxt@>=4.0.0 <4.6.4: ^4.6.4
+  postcss-selector-parser@<6.1.5: ^6.1.5
+  tar@<8.0.2: ^8.0.2
+  terser@>=5.0.0 <5.51.3: ^5.51.3
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+  zod@<4.6.6: ^4.6.6
