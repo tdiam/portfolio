@@ -79,6 +79,7 @@ jobs:
   merge:
     needs: build
     runs-on: ubuntu-latest
+    environment: Production
     permissions:
       contents: read
       packages: write
