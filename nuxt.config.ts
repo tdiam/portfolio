@@ -13,6 +13,7 @@ export default defineNuxtConfig({
     "@nuxtjs/google-fonts",
     "@nuxtjs/tailwindcss",
     "@nuxt/icon",
+    "nuxt-llms",
   ],
   content: {
     // https://content.nuxtjs.org/api/configuration
@@ -58,4 +59,31 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: "2026-11-02",
+  llms: {
+    domain: 'https://portfolio.tdiam.me',
+    title: 'Portfolio - Theo Diamantidis',
+    sections: [
+      {
+        title: 'Experience',
+        contentCollection: 'content',
+        contentFilters: [
+          { field: 'path', operator: 'LIKE', value: '/cv/experience%' },
+        ],
+      },
+      {
+        title: 'Education',
+        contentCollection: 'content',
+        contentFilters: [
+          { field: 'path', operator: 'LIKE', value: '/cv/education%' },
+        ],
+      },
+      {
+        title: 'Projects',
+        contentCollection: 'content',
+        contentFilters: [
+          { field: 'path', operator: 'LIKE', value: '/projects%' },
+        ],
+      },
+    ],
+  },
 });
