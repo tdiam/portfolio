@@ -58,7 +58,8 @@ const { data: projects } = await useAsyncData('home-projects', () =>
       <ProjectItem
         v-for="project in projects"
         :key="project.path"
-        :project="project" />
+        :project="project"
+        :show-dates="false" />
     </div>
     <div class="flex justify-center md:justify-end mt-4">
       <NuxtLink

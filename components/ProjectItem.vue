@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ project: any }>()
+withDefaults(defineProps<{ project: any, showDates?: boolean }>(), { showDates: true })
 const TAG_LIMIT = 5
 </script>
 
@@ -25,6 +25,11 @@ const TAG_LIMIT = 5
       <h4 class="font-bold mt-3">
         <NuxtLink :to="project.path">{{ project.title }}</NuxtLink>
       </h4>
+      <div class="mt-1 border-b border-slate-300" v-if="showDates && (project.meta.dateStart || project.meta.dateEnd)">
+        <p class="text-sm text-slate-700 pb-3">
+          {{ project.meta.dateStart }}&ndash;{{ project.meta.dateEnd }}
+        </p>
+      </div>
       <ContentRenderer
         :value="{ ...project, excerpt: project.meta.excerpt }"
         excerpt
